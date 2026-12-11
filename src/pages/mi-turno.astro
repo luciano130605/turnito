@@ -1,0 +1,8 @@
+---
+import Layout from '@/layouts/Layout.astro';
+import MiTurno from '@/components/booking/MiTurno';
+---
+
+<Layout title="Tu turno · Turnito" noindex>
+  <MiTurno client:only="react" />
+</Layout>

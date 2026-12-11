@@ -1,0 +1,8 @@
+---
+import Layout from '@/layouts/Layout.astro';
+import { Compartir } from '@/components/panel/Onboarding';
+---
+
+<Layout title="Mi página · Turnito" noindex>
+  <Compartir client:only="react" tab />
+</Layout>

@@ -1,0 +1,51 @@
+---
+import '../styles/global.css';
+
+interface Props {
+  title: string;
+  description?: string;
+  /** Las páginas privadas no se indexan. */
+  noindex?: boolean;
+}
+const {
+  title,
+  description = 'Tus clientes reservan por link y les llega el recordatorio por WhatsApp. Gratis, para peluquerías, kinesiólogos, profes y más.',
+  noindex = false,
+} = Astro.props;
+const og = new URL('/og.png', Astro.site);
+---
+
+<!doctype html>
+<html lang="es-AR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#7B61FF" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    {noindex && <meta name="robots" content="noindex" />}
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Turnito" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={og} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+  </head>
+  <body>
+    <main class="mx-auto min-h-dvh max-w-[480px] bg-papel sm:shadow-[0_0_80px_-30px_rgb(91_70_200/0.35)]">
+      <slot />
+    </main>
+  </body>
+</html>
+
+<style is:global>
+  @media (min-width: 640px) {
+    body {
+      background: linear-gradient(135deg, #ede8ff, #fff0e8 60%, #e3faf1) fixed;
+    }
+  }
+</style>

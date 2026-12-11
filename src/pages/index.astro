@@ -1,0 +1,123 @@
+---
+import Layout from '@/layouts/Layout.astro';
+import { TEMPLATES } from '@/lib/templates';
+
+const steps = [
+  [
+    'Elegí tu plantilla',
+    'Peluquería, kine, clases… arrancás con servicios, precios y horarios cargados.',
+  ],
+  [
+    'Compartí tu link',
+    'turnos.lucianodelapena.com/tu-negocio en tu Instagram, por WhatsApp o con un QR en el mostrador.',
+  ],
+  [
+    'Tus clientes reservan solos',
+    'Eligen servicio, día y hora. Sin cuenta, sin apps, desde el celu.',
+  ],
+  [
+    'WhatsApp hace el resto',
+    'Confirmación al reservar y recordatorio el día antes. Responden 1 y queda confirmado.',
+  ],
+];
+---
+
+<Layout title="Turnito · Turnos por link y recordatorios por WhatsApp">
+  <div class="px-[22px] pt-5 pb-10">
+    <div class="mb-8 flex items-center justify-between">
+      <span class="font-display text-[24px] font-extrabold text-lav">Turnito</span>
+      <a id="cta-top" href="/ingresar" class="pill bg-lav-soft text-lav">
+        Entrar
+      </a>
+    </div>
+
+    <h1 class="font-display text-[44px] leading-[0.98] font-extrabold tracking-[-0.03em]">
+      Tus turnos,{' '}
+      <span class="bg-linear-to-r from-lav to-menta bg-clip-text text-transparent">
+        en un link.
+      </span>
+    </h1>
+    <p class="mt-4 text-[17px] leading-snug text-[#5a4f8a]">
+      Tus clientes reservan solos y les llega el recordatorio por WhatsApp. Vos ves la agenda del
+      día y te olvidás de los mensajes de «¿tenés lugar el jueves?».
+    </p>
+    <div class="mt-6 flex flex-col gap-2.5">
+      <a id="cta-main" href="/registro" class="btn-primary">
+        Crear mi página gratis →
+      </a>
+      <a href="/ingresar" class="btn-soft">
+        Ya tengo cuenta
+      </a>
+    </div>
+
+    <div class="mt-9 rounded-[28px] bg-linear-to-br from-lav to-[#a48bff] p-5 text-white">
+      <p class="text-[13px] opacity-85">Así le llega a tu cliente</p>
+      <div class="mt-3 rounded-2xl rounded-tl-sm bg-white p-3.5 text-[14.5px] leading-snug text-tinta">
+        ¡Hola Marta! Te recordamos tu turno de <b>Evaluación inicial</b> mañana martes 15 a las
+        10:00 en Rosario 820.
+        <br />
+        <br />
+        ¿Venís? Respondé <b>1</b> para confirmar o <b>2</b> para cancelar.
+      </div>
+      <div class="mt-2 ml-auto w-max rounded-2xl rounded-tr-sm bg-[#d9fdd3] px-3.5 py-2 text-[14.5px] text-tinta">
+        1 ✅
+      </div>
+    </div>
+
+    <h2 class="mt-10 mb-4 font-display text-[24px] font-extrabold">Cómo funciona</h2>
+    <ol class="flex flex-col gap-2.5">
+      {steps.map(([t, d], i) => (
+        <li class="card flex gap-3.5 p-4">
+          <span class="grid size-9 shrink-0 place-items-center rounded-full bg-lav-soft font-display font-extrabold text-lav">
+            {i + 1}
+          </span>
+          <div>
+            <b class="block text-[15.5px]">{t}</b>
+            <p class="mt-0.5 text-[14px] leading-snug text-gris">{d}</p>
+          </div>
+        </li>
+      ))}
+    </ol>
+
+    <h2 class="mt-10 mb-4 font-display text-[24px] font-extrabold">Sirve para cualquier rubro</h2>
+    <div class="flex flex-wrap gap-2">
+      {TEMPLATES.map((t) => (
+        <span class="pill bg-white py-2 text-[14px] shadow-suave">
+          {t.emoji} {t.name}
+        </span>
+      ))}
+    </div>
+
+    <div class="mt-10 rounded-[28px] bg-menta-soft p-5">
+      <b class="block font-display text-[20px] text-menta-ink">Gratis, sin vueltas</b>
+      <p class="mt-1 text-[14.5px] leading-snug text-[#1e6e52]">
+        Sin comisiones por turno. Los recordatorios salen desde tu propio WhatsApp: vinculás tu
+        número una vez, como WhatsApp Web.
+      </p>
+    </div>
+
+    <a href="/registro" class="btn-primary mt-8">
+      Crear mi página gratis →
+    </a>
+    <p class="mt-6 text-center text-[12.5px] text-gris">
+      Hecho por Luciano de la Peña · Buenos Aires
+    </p>
+  </div>
+</Layout>
+
+<script>
+  // Si ya entró antes, los botones lo llevan directo a su agenda.
+  try {
+    if (localStorage.getItem('turnito:token')) {
+      for (const id of ['cta-top', 'cta-main']) {
+        const a = document.getElementById(id) as HTMLAnchorElement | null;
+        if (a) {
+          a.href = '/panel';
+          a.textContent = id === 'cta-top' ? 'Mi agenda' : 'Ir a mi agenda →';
+        }
+      }
+    }
+  } catch {
+    /* sin almacenamiento */
+  }
+</script>

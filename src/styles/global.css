@@ -1,0 +1,93 @@
+@import 'tailwindcss';
+@import '@fontsource/bricolage-grotesque/500.css';
+@import '@fontsource/bricolage-grotesque/700.css';
+@import '@fontsource/bricolage-grotesque/800.css';
+@import '@fontsource/dm-sans/400.css';
+@import '@fontsource/dm-sans/500.css';
+@import '@fontsource/dm-sans/700.css';
+
+/* Paleta "Pastel": lavanda, niebla, menta y durazno. */
+@theme {
+  --color-lav: #7b61ff;
+  --color-lav-2: #9a7bff;
+  --color-lav-soft: #ede8ff;
+  --color-niebla: #f5f2ff;
+  --color-papel: #fbfaff;
+  --color-menta: #3fbf94;
+  --color-menta-soft: #e2f8ef;
+  --color-menta-ink: #1e8e66;
+  --color-durazno: #ff8a65;
+  --color-durazno-soft: #fff1e9;
+  --color-durazno-ink: #c0622f;
+  --color-tinta: #2a2347;
+  --color-gris: #8580a3;
+  --color-linea: #e6e1fa;
+
+  --font-display: 'Bricolage Grotesque', system-ui, sans-serif;
+  --font-sans: 'DM Sans', system-ui, sans-serif;
+
+  --shadow-suave: 0 6px 18px -8px rgb(91 70 200 / 0.25);
+  --shadow-lav: 0 12px 24px -10px rgb(123 97 255 / 0.8);
+}
+
+@layer base {
+  html {
+    -webkit-tap-highlight-color: transparent;
+    /* La marca del negocio en su página pública; en el panel es lavanda. */
+    --brand: var(--color-lav);
+  }
+  body {
+    @apply bg-papel font-sans text-tinta antialiased;
+  }
+  :focus-visible {
+    outline: 3px solid var(--brand);
+    outline-offset: 2px;
+  }
+  input,
+  textarea,
+  select {
+    font: inherit;
+  }
+}
+
+@utility title {
+  @apply font-display text-[31px] leading-[1.05] font-extrabold tracking-[-0.02em];
+}
+
+@utility pill {
+  @apply inline-flex items-center gap-1 rounded-full px-3 py-1.5 text-[13px] font-medium;
+}
+
+@utility card {
+  @apply rounded-[20px] bg-white shadow-suave;
+}
+
+@utility btn {
+  @apply flex h-14 w-full items-center justify-center gap-2.5 rounded-full text-[16.5px] font-bold transition active:scale-[0.98] disabled:pointer-events-none disabled:opacity-45;
+}
+
+@utility btn-primary {
+  @apply btn bg-linear-to-r from-lav to-lav-2 text-white shadow-lav;
+}
+
+@utility btn-brand {
+  @apply btn text-white;
+  background: var(--brand);
+  box-shadow: 0 12px 24px -12px var(--brand);
+}
+
+@utility btn-soft {
+  @apply btn bg-lav-soft text-[#5b45d6];
+}
+
+@utility field {
+  @apply block w-full rounded-2xl bg-white px-4 py-3 text-[15.5px] ring-[1.5px] ring-linea outline-none placeholder:text-gris/70 focus:ring-2 focus:ring-lav;
+}
+
+@utility label {
+  @apply mb-1.5 block text-[12.5px] font-medium text-gris;
+}
+
+@utility chip {
+  @apply grid place-items-center rounded-2xl bg-white text-[15.5px] ring-[1.5px] ring-transparent transition active:scale-95;
+}
